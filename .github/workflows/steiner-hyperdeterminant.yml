@@ -1,0 +1,43 @@
+name: steiner-hyperdeterminant
+
+# Runs the verification script for steiner-hyperdeterminant/ from nothing.
+# The default run uses the Python standard library only.
+
+on:
+  push:
+    paths:
+      - "steiner-hyperdeterminant/**"
+      - ".github/workflows/steiner-hyperdeterminant.yml"
+  pull_request:
+    paths:
+      - "steiner-hyperdeterminant/**"
+      - ".github/workflows/steiner-hyperdeterminant.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run every check (standard library only)
+        run: python3 steiner-hyperdeterminant/verify.py
+
+  verify-full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numpy (used only for the modular spot checks)
+        run: python3 -m pip install numpy
+      - name: Run the slow checks as well
+        run: python3 steiner-hyperdeterminant/verify.py --full

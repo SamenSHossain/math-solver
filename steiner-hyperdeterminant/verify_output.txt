@@ -1,0 +1,89 @@
+Steiner distance hyperdeterminants of trees: verification run (python 3.13.18)
+
+====================================================================================================
+1. Lemma 1: the Steiner k-form from the definition equals  sum_e (s^k - a_e^k - b_e^k)
+====================================================================================================
+  n = 2: all 1 labeled trees, k = 2..8: identical polynomials (7 comparisons)
+  n = 3: all 3 labeled trees, k = 2..8: identical polynomials (21 comparisons)
+  n = 4: all 16 labeled trees, k = 2..7: identical polynomials (96 comparisons)
+  n = 5: all 125 labeled trees, k = 2..6: identical polynomials (625 comparisons)
+  n = 6: all 1296 labeled trees, k = 2..5: identical polynomials (5184 comparisons)
+  PASS (5933 polynomial identities)
+
+====================================================================================================
+2. Lemma 2: f_T = G_{n,k} o Z_T with Z_T an integer matrix of determinant +-1 (every tree, every root)
+====================================================================================================
+  PASS (17738 tree/root/k combinations, n <= 6)
+
+====================================================================================================
+3. Hyperdeterminants computed directly (Macaulay resultant of S x^{k-1}) against the closed formula
+====================================================================================================
+  k = 2, n = 2..6, every tree: equals Graham-Pollak (1-n)(-2)^(n-2) and the formula
+  (k, n) = (4, 2): 1 tree(s), as given and after a random unimodular shake: equal to the formula (2 digits, 0.0s per tree)
+  (k, n) = (6, 2): 1 tree(s), as given and after a random unimodular shake: equal to the formula (4 digits, 0.0s per tree)
+  (k, n) = (8, 2): 1 tree(s), as given and after a random unimodular shake: equal to the formula (7 digits, 0.0s per tree)
+  (k, n) = (10, 2): 1 tree(s), as given and after a random unimodular shake: equal to the formula (12 digits, 0.0s per tree)
+  (k, n) = (12, 2): 1 tree(s), as given and after a random unimodular shake: equal to the formula (18 digits, 0.0s per tree)
+  (k, n) = (4, 3): 1 tree(s), as given and after a random unimodular shake: equal to the formula (10 digits, 0.0s per tree)
+  (k, n) = (6, 3): 1 tree(s), as given and after a random unimodular shake: equal to the formula (35 digits, 0.1s per tree)
+  (k, n) = (8, 3): 1 tree(s), as given and after a random unimodular shake: equal to the formula (97 digits, 6.5s per tree)
+  (k, n) = (4, 4): 2 tree(s), as given and after a random unimodular shake: equal to the formula (43 digits, 1.8s per tree)
+  three labelings of the path on 3 vertices, k = 4: same value
+  n = 2, k = 3, 5, 7, 9: equals (-1)^(k-1) prod_j ((1+zeta^j)^(k-1) - 1) [Cooper-Du 2024]; zero exactly for k = 7
+  PASS
+
+====================================================================================================
+4. The closed formula against the ten hyperdeterminant values printed in the literature
+====================================================================================================
+  (k, n) = ( 4, 2): formula == printed value (2 digits)   [Cooper-Tauscheck arXiv:2402.15621]
+  (k, n) = ( 4, 3): formula == printed value (10 digits)   [Cooper-Tauscheck arXiv:2402.15621]
+  (k, n) = ( 4, 4): formula == printed value (43 digits)   [Cooper-Tauscheck arXiv:2402.15621]
+  (k, n) = ( 4, 5): formula == printed value (163 digits)   [Cooper-Tauscheck arXiv:2402.15621]
+  (k, n) = ( 6, 2): formula == printed value (4 digits)   [Cooper-Tauscheck arXiv:2402.15621]
+  (k, n) = ( 6, 3): formula == printed value (35 digits)   [Cooper-Tauscheck arXiv:2402.15621]
+  (k, n) = ( 6, 4): formula == printed value (234 digits)   [Cooper-Tauscheck arXiv:2402.15621]
+  (k, n) = ( 8, 2): formula == printed value (7 digits)   [Cooper-Tauscheck arXiv:2402.15621]
+  (k, n) = ( 8, 3): formula == printed value (97 digits)   [Cooper-Tauscheck arXiv:2402.15621]
+  (k, n) = (10, 3): formula == printed value (202 digits)   [Zheng, EJC 32(2) #P2.30, Remark 10]
+  PASS (two exact evaluations of the formula, plus a floating-point evaluation of sign and size)
+
+====================================================================================================
+5. Theorem B: det = (-1)^(n-1) (n-1) 2^((k-1)(n-2)) (2^(k-1)-1) N^2
+====================================================================================================
+  39 pairs (k, n) with k <= 30: sign (-1)^(n-1) and the quotient is a perfect square
+  PASS
+
+====================================================================================================
+6. The two fast evaluators of S x^{k-1} agree with term-by-term summation over the hypermatrix
+====================================================================================================
+  path evaluator (entries max - min) and edge-formula evaluator: equal to brute force on 26 trees
+  odd k, n >= 3 (known case): explicit nullvectors for (k, n) = (3,3), (5,3), (3,4), (5,4), (3,5), all trees
+  PASS
+
+====================================================================================================
+7. k = 6: the hyperdeterminant of a tree vanishes exactly when n = 1 mod 350  (counterexample n = 351)
+====================================================================================================
+  all rational relations  a(1-1/v_0) + b(1-1/v_1) + c(1-1/v_2) = 0  are multiples of (a, b, c) = (288, 31, 31)
+  => a factor of the product formula is zero iff n - 1 is a positive multiple of 288 + 31 + 31 = 350
+  path on 351 vertices: an explicit nonzero x in Z[zeta_5]^351 with (S x^5)_v = 0 for all 351 v,
+    evaluated from the hypermatrix entries max - min in exact arithmetic
+  star K_{1,350} and three random trees on 351 vertices: nonzero nullvectors (edge-formula evaluator)
+  control: the same recipe on 350 vertices is not a nullvector
+  PASS
+
+====================================================================================================
+8. Other even k: explicit zeros at (k, n) = (16, 684) and (10, 6805)
+====================================================================================================
+  (16, 684): zero factor, and an explicit nullvector over Z[zeta_15] on the path, checked from max - min
+  (10, 6805): zero factor (three primitive 9th roots of unity and 6801 cube roots)
+  PASS
+
+====================================================================================================
+9. Theorem C: for even k <= 40, some n has det = 0  iff  k-1 is neither 1 nor a prime = 3 mod 4
+====================================================================================================
+  nonzero for every n >= 2 (all orbit traces positive): k in [2, 4, 8, 12, 20, 24, 32]
+  every other even k <= 40: an exact zero factor was constructed, e.g. k=6: n=701, k=10: n=13931515, k=14: n~1e12, k=16: n=89391101, k=18: n~1e17, k=22: n~1e23, k=26: n~1e13, k=28: n~1e20
+    (these n come from one Galois orbit plus the trivial character and are not claimed to be minimal)
+  PASS
+
+ALL CHECKS PASSED in 29s
