@@ -191,6 +191,19 @@ def check_sign_and_square():
         quotient, remainder = divmod(abs(value), base)
         assert remainder == 0 and isqrt(quotient) ** 2 == quotient, (k, n)
     say(f"  {len(cases)} pairs (k, n) with k <= 30: sign (-1)^(n-1) and the quotient is a perfect square")
+    # Odd k, n = 2: det = prod_j (v_j - 1) = -(2^d - 1) * (integer)^2 <= 0, zero exactly when k = 1 mod 6.
+    odd = list(range(3, 32, 2))
+    for k in odd:
+        d = k - 1
+        ring = CyclotomicRing(d)
+        prod = ring.one
+        for j in range(d):
+            prod = ring.mul(prod, ring.sub(ring.v(j), ring.one))
+        value = ring.rational_value(prod)
+        assert value <= 0 and (value == 0) == (k % 6 == 1), k
+        quotient, remainder = divmod(-value, 2 ** d - 1)
+        assert remainder == 0 and isqrt(quotient) ** 2 == quotient, k
+    say(f"  odd k = 3..31, n = 2: the value is -(2^(k-1) - 1) times a square, so <= 0; zero exactly when k = 1 mod 6")
     say("  PASS")
 
 

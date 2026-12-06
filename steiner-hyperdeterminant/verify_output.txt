@@ -25,9 +25,9 @@ Steiner distance hyperdeterminants of trees: verification run (python 3.13.18)
   (k, n) = (10, 2): 1 tree(s), as given and after a random unimodular shake: equal to the formula (12 digits, 0.0s per tree)
   (k, n) = (12, 2): 1 tree(s), as given and after a random unimodular shake: equal to the formula (18 digits, 0.0s per tree)
   (k, n) = (4, 3): 1 tree(s), as given and after a random unimodular shake: equal to the formula (10 digits, 0.0s per tree)
-  (k, n) = (6, 3): 1 tree(s), as given and after a random unimodular shake: equal to the formula (35 digits, 0.1s per tree)
-  (k, n) = (8, 3): 1 tree(s), as given and after a random unimodular shake: equal to the formula (97 digits, 6.5s per tree)
-  (k, n) = (4, 4): 2 tree(s), as given and after a random unimodular shake: equal to the formula (43 digits, 1.8s per tree)
+  (k, n) = (6, 3): 1 tree(s), as given and after a random unimodular shake: equal to the formula (35 digits, 0.2s per tree)
+  (k, n) = (8, 3): 1 tree(s), as given and after a random unimodular shake: equal to the formula (97 digits, 9.6s per tree)
+  (k, n) = (4, 4): 2 tree(s), as given and after a random unimodular shake: equal to the formula (43 digits, 2.7s per tree)
   three labelings of the path on 3 vertices, k = 4: same value
   n = 2, k = 3, 5, 7, 9: equals (-1)^(k-1) prod_j ((1+zeta^j)^(k-1) - 1) [Cooper-Du 2024]; zero exactly for k = 7
   PASS
@@ -51,6 +51,7 @@ Steiner distance hyperdeterminants of trees: verification run (python 3.13.18)
 5. Theorem B: det = (-1)^(n-1) (n-1) 2^((k-1)(n-2)) (2^(k-1)-1) N^2
 ====================================================================================================
   39 pairs (k, n) with k <= 30: sign (-1)^(n-1) and the quotient is a perfect square
+  odd k = 3..31, n = 2: the value is -(2^(k-1) - 1) times a square, so <= 0; zero exactly when k = 1 mod 6
   PASS
 
 ====================================================================================================
@@ -86,4 +87,4 @@ Steiner distance hyperdeterminants of trees: verification run (python 3.13.18)
     (these n come from one Galois orbit plus the trivial character and are not claimed to be minimal)
   PASS
 
-ALL CHECKS PASSED in 29s
+ALL CHECKS PASSED in 44s

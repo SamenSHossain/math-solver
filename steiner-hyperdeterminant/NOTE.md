@@ -30,7 +30,8 @@ Graham and Pollak [GP71] equals $(1-n)(-2)^{n-2}$ for every tree.
   and tabulates nine values for $k\in\{4,6,8\}$.
 * [CD24]: the case $n=2$, where $\det = (-1)^{k-1}\prod_{j=0}^{k-2}\big((1+\zeta^j)^{k-1}-1\big)$ with
   $\zeta=e^{2\pi i/(k-1)}$ (up to sign, Wendt's determinant); zero iff $k\equiv 1 \pmod 6$. It restates the
-  conjecture above (its Conjecture 1) and adds Conjecture 2: the sign is $(-1)^{n-1}$ whenever the value is nonzero.
+  conjecture above and adds the **sign conjecture**: the sign is $(-1)^{n-1}$ whenever the value is nonzero
+  (Conjecture 2 in the arXiv version, Conjecture 6 in the journal version).
 * **The conjecture is settled.** Zheng [Z25, Theorem 7] and Cooper–Du [CD25, Corollary 3.2] independently proved
   that $\det S_k(T)$ depends only on $n$ and $k$. Zheng also gives a formula for the path on 3 vertices;
   Cooper–Du repeat the sign conjecture (their Conjecture 1), prove it for $n=2$ and leave the general case open.
@@ -55,11 +56,14 @@ Equivalently, $(-1)^{n-1}\det S_k(T)$ is the determinant of multiplication by
 $(n-1)\prod_i(1+x_i)^d-\sum_i\prod_{l\neq i}(1+x_l)^d$ on the group ring $\mathbb{Z}[\mathbb{Z}_d^{\,n-1}]$, a
 higher-dimensional circulant ("higher Wendt determinant").
 
-**Theorem B (sign; [CD24, Conjecture 2] = [CD25, Conjecture 1]).** For even $k$ and $n \ge 2$ there is an integer $N\ge 0$ with
+**Theorem B (the sign conjecture of [CD24]; Conjecture 1 of [CD25]).** For even $k$ and $n \ge 2$ there is an integer $N\ge 0$ with
 
 $$\det S_k(T) = (-1)^{n-1}\,(n-1)\,2^{(k-1)(n-2)}\,\big(2^{k-1}-1\big)\,N^2 .$$
 
 In particular the sign is $(-1)^{n-1}$ whenever the hyperdeterminant is not zero.
+
+*Odd $k$.* The sign conjecture then holds for all $k\ge2$ and $n\ge2$: for odd $k$ and $n\ge3$ the value is $0$
+[CT23], and for odd $k$ and $n=2$ it equals $-(2^{d}-1)\prod_{0<j<d/2}(v_j-1)^2\le 0$ (§5.5; this case is also in [CD25]).
 
 **Theorem C (vanishing).** Let $k$ be even.
 
@@ -163,6 +167,16 @@ $\prod_{\mathbf j}E(\mathbf j)=E(\mathbf 0)N^2$. The automorphism $\zeta\mapsto\
 $E(a\mathbf j)$ and $aJ$ is again a set of representatives, so $N$ is fixed by the Galois group; being an algebraic
 integer, $N\in\mathbb{Z}$, and we may take $N \ge 0$. $\square$
 
+**Odd $k$.** Lemmas 1 and 2 hold for every $k\ge2$; now $d$ is even and $v_j=(1+\zeta^j)^d$ as before.
+For $n\ge3$ the point $y_0=0$, $y_1=1$, $y_2=e^{i\pi/d}$, $y_i=0$ $(i\ge3)$ is a nullvector, because
+$H_i=(-y_i)^d-y_i^d=0$ and $H_0=-\sum_i y_i^d=-(1+e^{i\pi})=0$; so the value is $0$, as in [CT23].
+For $n=2$ apply (R3) to $(H_1,H_0)$ with $y_1$ as last variable: $H_1|_{y_1=0}=y_0^d$, the roots of
+$H_1|_{y_1=1}=(y_0-1)^d-1$ are the simple points $1+\zeta^j$, and $H_0|_{y_1=1}=y_0^d-(y_0-1)^d$ takes the value
+$v_j-1$ there. Hence $\operatorname{Res}(H_1,H_0)=\prod_j(v_j-1)$ and
+$R(2,k)=\operatorname{Res}(H_0,H_1)=(-1)^{d}\prod_j(v_j-1)$ for every $k\ge2$, which is the formula of [CD24].
+When $d$ is even, $v_j=(-1)^j(2\cos(\pi j/d))^d$ is real with $v_{d-j}=v_j$, $v_0=2^d$ and $v_{d/2}=0$, so
+$R(2,k)=-(2^d-1)\prod_{0<j<d/2}(v_j-1)^2\le0$, which has the sign $(-1)^{n-1}$ unless it is zero.
+
 ### 5.6 Proof of Theorem C
 
 **C.1.** $v_j\ne0$, so a factor of Theorem A vanishes iff $\sum_i 1/v_{j_i}=n-1$; let $\mu_j$ count the $i$ with
@@ -211,12 +225,13 @@ $S x^5=0$. For the path, $x$ is the sequence of successive differences of these 
 the edge formula and the normal form on all labeled trees with $n\le6$; hyperdeterminants computed *directly* as
 Macaulay resultants from hypermatrices built entry by entry, equal to Theorem A for
 $(k,n)\in\{(2,\le6),(4,2),(6,2),(8,2),(10,2),(12,2),(4,3),(6,3),(8,3),(4,4)\}$ and every tree; all nine values of
-[CT24] and the value of [Z25, Remark 10]; Theorem B for 39 pairs; the nullvectors for $(6,351)$ and $(16,684)$ on
-paths, evaluated from the entries $\max-\min$ of the hypermatrix; C.2 for all even $k\le 40$ ($\le 80$ with `--full`).
+[CT24] and the value of [Z25, Remark 10]; Theorem B for 39 pairs, and the $n=2$ expression for odd $k\le31$; the
+nullvectors for $(6,351)$ and $(16,684)$ on paths, evaluated from the entries $\max-\min$ of the hypermatrix; C.2 for
+all even $k\le 40$ ($\le 80$ with `--full`).
 
-**Not done.** No formal (Lean) proof. The smallest vanishing $n$ is determined only for $k=6$. For odd $k$ nothing
-new is claimed. The $H$-eigenvalue questions at the end of [CD25] are not addressed. The cited papers were read from
-their arXiv/journal versions; their authors have not been contacted.
+**Not done.** No formal (Lean) proof. The smallest vanishing $n$ is determined only for $k=6$. For odd $k$ the only
+addition is the short argument in §5.5. The $H$-eigenvalue questions at the end of [CD25] are not addressed. The
+cited papers were read from their arXiv/journal versions; their authors have not been contacted.
 
 ## References
 
